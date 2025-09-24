@@ -8,8 +8,13 @@ const DEFAULT_OPTIONS = {
 
 module.exports = function(grunt) {
 	grunt.registerMultiTask('mocha2025', 'Run node unit tests with Mocha', function() {
-		const originalCwd = process.cwd()
 		const done = this.async()
+		const originalCwd = process.cwd()
+
+		// Backup env to avoid issues if test code modifies it.
+		const originalEnv = {
+			...process.env
+		}
 
 		const options = {
 			...DEFAULT_OPTIONS,
@@ -26,6 +31,7 @@ module.exports = function(grunt) {
 		}
 
 		mocha.run((failures) => {
+			process.env = originalEnv
 			process.chdir(originalCwd) // In case it's been changed during testing.
 			done(!failures)
 		})
