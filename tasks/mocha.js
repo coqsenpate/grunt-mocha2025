@@ -1,6 +1,7 @@
 'use strict';
 
-const Mocha = require('mocha')
+const MochaSrc = require('mocha')
+const Mocha = MochaSrc.Mocha || MochaSrc // Used for compatibility with mocha 12.
 
 const DEFAULT_OPTIONS = {
 	reporter: 'spec',
