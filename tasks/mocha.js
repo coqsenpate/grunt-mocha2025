@@ -31,10 +31,20 @@ module.exports = function(grunt) {
 			mocha.addFile(file)
 		}
 
-		mocha.run((failures) => {
+		function restore() {
 			process.env = originalEnv
 			process.chdir(originalCwd) // In case it's been changed during testing.
-			done(!failures)
+		}
+
+		mocha.loadFilesAsync().then(()=> {
+			mocha.run((failures)=> {
+				restore()
+				done(!failures)
+			})
+		}).catch((err)=> {
+			restore()
+			grunt.log.error(err.stack ?? err)
+			done(false)
 		})
 	})
 }
